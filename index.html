@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verification Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main id="game">
+    <div id="bg"></div>
+
+    <!-- HOME SCREEN -->
+    <section id="screenHome" class="screen">
+      
+      <!-- Typed text above the door sign -->
+      <div id="doorTyped" aria-label="Welcome to the"></div>
+
+      <!-- Center prompt + button (hidden until typing ends) -->
+      <div id="menu">
+        <div id="prompt">Ready to verify these cases of Generative AI?</div>
+        <button id="startBtn" type="button">Start Game</button>
+      
+      </div>
+    </section>
+
+    <!-- BEN SCREEN (hidden first) -->
+    <section id="screenBen" class="screen hidden">
+      <div id="dialogue">
+        <div id="speaker">Ben</div>
+        <div id="text"></div>
+        <button id="nextBtn" type="button">Next</button>
+      </div>
+    </section>
+
+        <!-- COMPUTER SCREEN (hidden first) -->
+    <section id="screenComputer" class="screen hidden">
+      <img id="computerImg" src="computer.png" usemap="#computer-map" alt="Computer screen" />
+
+      <map name="computer-map" id="computerMap">
+        <!-- BLUE button -> case1.png -->
+        <area class="caseArea" data-case="case1.png" data-orig="369,528,569,573"
+              href="#" coords="369,528,569,573" shape="rect" alt="Uncle Hafiz" />
+
+        <!-- PINK button -> case2.png -->
+        <area class="caseArea" data-case="case2.png" data-orig="639,527,840,577"
+              href="#" coords="639,527,840,577" shape="rect" alt="Jia En" />
+
+        <!-- GREEN button -> case3.png -->
+        <area class="caseArea" data-case="case3.png" data-orig="910,526,1111,576"
+              href="#" coords="910,526,1111,576" shape="rect" alt="Ryan" />
+      </map>
+      <!-- NEW: done stamps (hidden until case completed) -->
+<img id="stamp1" class="doneStamp hidden" src="done.png" alt="Done case 1" />
+<img id="stamp2" class="doneStamp hidden" src="done.png" alt="Done case 2" />
+<img id="stamp3" class="doneStamp hidden" src="done.png" alt="Done case 3" />
+
+<!-- NEW: final overlay (shown after all 3 cases completed) -->
+<div id="finalOverlay" class="hidden">
+  <div id="finalBox">
+    <div id="finalText">Up for one last game?</div>
+    <button id="playGameBtn" type="button">Play Game</button>
+  </div>
+</div>
+    </section>
+
+    <!-- CASE VIEWER (hidden first) -->
+    <section id="screenCase" class="screen hidden">
+  <img id="caseImg" src="" alt="Case file" />
+
+  <!-- NEW: read timer + start quiz -->
+  <div id="caseReadUI">
+    <div id="timerBox">
+      <span id="timerLabel">Time left:</span>
+      <span id="timerValue">45s</span>
+    </div>
+    <button id="startQuizBtn" type="button">Start Quiz</button>
+  </div>
+
+  <button id="backBtn" type="button">Back</button>
+</section>
+
+<section id="screenQuiz" class="screen hidden">
+
+  <div id="quizPanel">
+    <div id="quizQuestion"></div>
+
+    <div id="quizOptions">
+      <button class="optBtn" type="button" data-i="0"></button>
+      <button class="optBtn" type="button" data-i="1"></button>
+      <button class="optBtn" type="button" data-i="2"></button>
+      <button class="optBtn" type="button" data-i="3"></button>
+    </div>
+  </div>
+</section>
+
+<section id="screenMemory" class="screen hidden">
+
+  <!-- MEMORY CARDS LAYER -->
+  <div id="memoryBoard" aria-label="Memory game board"></div>
+
+  <!-- ANSWER OVERLAY (shows until user clicks anywhere) -->
+  <div id="answerOverlay" class="hidden" aria-label="Answer overlay">
+    <img id="answerImg" src="" alt="Answer" draggable="false" />
+    <div id="answerHint">Click anywhere to continue</div>
+  </div>
+</section>
+
+<!-- BEN OUTRO SCREEN -->
+<section id="screenOutro" class="screen hidden">
+  <div id="dialogueOutro">
+    <div id="speakerOutro">Ben</div>
+    <div id="textOutro"></div>
+
+    <!-- We will toggle these buttons depending on which line -->
+    <button id="outroNextBtn" type="button">Next</button>
+    <button id="homeBtn" type="button" class="hidden">Home</button>
+  </div>
+</section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
